@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { memo, useEffect, useState, useCallback } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import GlassSurface from "@/components/ui/GlassSurface";
@@ -14,11 +14,11 @@ const links = [
   { name: "Works", href: "#projects" },
 ];
 
-function OptionGlass({ active }: { active: boolean }) {
+const OptionGlass = memo(function OptionGlass({ active }: { active: boolean }) {
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {active && (
-        <motion.span
+        <m.span
           layoutId="navbar-option-glass"
           initial={{ opacity: 0, scale: 0.88 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -43,13 +43,13 @@ function OptionGlass({ active }: { active: boolean }) {
             mixBlendMode="screen"
             style={{ position: "absolute", inset: 0 }}
           />
-        </motion.span>
+        </m.span>
       )}
     </AnimatePresence>
   );
-}
+});
 
-export default function Navbar() {
+export default memo(function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("");
@@ -57,18 +57,20 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    const listener = () => handleScroll();
+    window.addEventListener("scroll", listener, { passive: true });
+    return () => window.removeEventListener("scroll", listener);
   }, []);
 
-  const handleNavClick = (name: string) => {
+  const handleNavClick = useCallback((name: string) => {
     setActiveLink(name);
     setIsOpen(false);
-  };
+  }, []);
 
   return (
     <header className="fixed top-0 inset-x-0 z-[1000] pointer-events-none flex flex-col items-center pt-6 md:pt-8 px-4 md:px-8">
-      <motion.nav
+      <m.nav
         initial={{ opacity: 0, y: -20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -87,13 +89,13 @@ export default function Navbar() {
           className="group relative isolate flex items-center gap-2 rounded-full px-2 py-1 text-xl font-heading font-black tracking-tighter"
         >
           <OptionGlass active={activeLink === "Home"} />
-          <motion.div
+          <m.div
             whileHover={{ rotate: 180, scale: 1.06 }}
             whileTap={{ scale: 0.92 }}
             className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-black text-sm shadow-[0_0_24px_hsl(var(--primary)/0.35)]"
           >
             V
-          </motion.div>
+          </m.div>
           <span className="hidden sm:inline-block text-foreground">Vaibhav</span>
         </a>
 
@@ -120,7 +122,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3 md:gap-5">
           <ThemeToggle />
 
-          <motion.button
+          <m.button
             whileTap={{ scale: 0.9 }}
             className="md:hidden w-10 h-10 flex items-center justify-center rounded-full border border-border/55 bg-foreground/6 text-foreground hover:bg-primary hover:text-black transition-colors"
             onClick={() => {
@@ -130,7 +132,7 @@ export default function Navbar() {
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </motion.button>
+          </m.button>
 
           <a
             href="#contact"
@@ -145,11 +147,11 @@ export default function Navbar() {
             <span className="relative z-10">Say Hello</span>
           </a>
         </div>
-      </motion.nav>
+      </m.nav>
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.96 }}
@@ -159,7 +161,7 @@ export default function Navbar() {
             <div className="flex w-full flex-col space-y-8 p-5">
               <div className="flex flex-col space-y-3">
                 {links.map((link, i) => (
-                  <motion.a
+                  <m.a
                     initial={{ opacity: 0, x: -22, filter: "blur(8px)" }}
                     animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                     transition={{ delay: i * 0.07, ease: "easeOut" }}
@@ -171,10 +173,10 @@ export default function Navbar() {
                   >
                     <OptionGlass active={activeLink === link.name} />
                     <span className="relative z-10">{link.name}</span>
-                  </motion.a>
+                  </m.a>
                 ))}
               </div>
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.26 }}
@@ -193,11 +195,11 @@ export default function Navbar() {
                   <span>Twitter</span>
                   <span>LinkedIn</span>
                 </div>
-              </motion.div>
+              </m.div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
   );
-}
+});

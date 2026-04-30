@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Zap, Code, Globe, Cpu, Sparkles } from "lucide-react";
 
 const BentoCard = ({ children, className = "", delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => (
-  <motion.div
+  <m.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-100px" }}
@@ -17,10 +17,11 @@ const BentoCard = ({ children, className = "", delay = 0 }: { children: React.Re
   >
     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
     <div className="relative z-10 h-full">{children}</div>
-  </motion.div>
+  </m.div>
 );
 
 import { cn } from "@/lib/utils";
+import TiltedCard from "@/components/ui/TiltedCard";
 
 export default function About() {
   return (
@@ -34,7 +35,7 @@ export default function About() {
         {/* Asymmetrical Header */}
         <div className="mb-24 grid lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -44,7 +45,7 @@ export default function About() {
               <p className="text-primary font-black uppercase tracking-[0.5em] text-[10px]">
                 About Me
               </p>
-            </motion.div>
+            </m.div>
             <h2 className="text-[32px] md:text-[40px] font-heading font-semibold text-foreground leading-[1.08] text-balance">
               Transforming <span className="text-primary">ideas</span> into <br />
               <span className="text-foreground/20">unforgettable</span> products.
@@ -99,27 +100,37 @@ export default function About() {
             </div>
           </BentoCard>
 
-          {/* Location/Globe Card */}
-          <BentoCard className="md:col-span-5 flex items-center gap-10 group">
-            <div className="relative w-32 h-32 shrink-0 rounded-[2.5rem] overflow-hidden bg-foreground/5 flex items-center justify-center">
-              <div className="absolute inset-0 bg-primary/10 animate-pulse" />
-              <Globe size={48} className="relative z-10 text-primary" />
-            </div>
-            <div>
-              <h4 className="text-2xl font-heading font-black text-foreground leading-tight">Digital <br />Nomad</h4>
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/30 mt-3">Worldwide Remote</p>
-            </div>
-          </BentoCard>
+          {/* Tilted Card Integration */}
+          <div className="md:col-span-5 h-[300px]">
+            <TiltedCard
+              imageSrc="/workspace.png"
+              altText="Creative Workspace"
+              containerHeight="300px"
+              imageHeight="300px"
+              rotateAmplitude={12}
+              scaleOnHover={1.05}
+              showTooltip={false}
+              displayOverlayContent={true}
+              overlayContent={
+                <div className="w-full h-full p-8 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/20 to-transparent rounded-[3rem]">
+                  <div className="glass-dark p-6 rounded-2xl border border-white/10 backdrop-blur-md">
+                    <h4 className="text-primary font-heading font-black text-xl mb-1">Creative Developer</h4>
+                    <p className="text-white/60 text-xs font-medium uppercase tracking-widest">Building immersive interfaces</p>
+                  </div>
+                </div>
+              }
+            />
+          </div>
 
           {/* Small Metrics Card */}
           <BentoCard className="md:col-span-3 bg-foreground border-none flex flex-col justify-center items-center text-center group">
-            <motion.div
+            <m.div
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ repeat: Infinity, duration: 4 }}
               className="text-6xl font-heading font-black text-background tracking-tighter mb-2"
             >
               15+
-            </motion.div>
+            </m.div>
             <p className="text-background/40 font-black uppercase tracking-[0.2em] text-[10px]">Total Projects</p>
           </BentoCard>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
 import { gsap } from "gsap";
 import "./TargetCursor.css";
 
@@ -17,7 +17,7 @@ type CornerPosition = {
   y: number;
 };
 
-export default function TargetCursor({
+function TargetCursor({
   targetSelector = ".cursor-target, a, button, [role='button']",
   spinDuration = 2.4,
   hideDefaultCursor = true,
@@ -54,6 +54,12 @@ export default function TargetCursor({
   }, []);
 
   useEffect(() => {
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+
+    // Cache corner elements
+    cornersRef.current = cursor.querySelectorAll(".target-cursor-corner");
+
     // Only hide default cursor if custom cursor is actually visible (meaning they are using a mouse)
     if (isVisible && hideDefaultCursor) {
       document.body.classList.add("hide-default-cursor");
@@ -61,11 +67,9 @@ export default function TargetCursor({
       document.body.classList.remove("hide-default-cursor");
     }
 
-    if (!cursorRef.current) return;
+    if (!cursor) return;
 
-    const cursor = cursorRef.current;
     const activeStrength = activeStrengthRef.current;
-    cornersRef.current = cursor.querySelectorAll(".target-cursor-corner");
 
     let activeTarget: Element | null = null;
     let currentLeaveHandler: (() => void) | null = null;
@@ -78,12 +82,16 @@ export default function TargetCursor({
       currentLeaveHandler = null;
     };
 
+    // Initialize cursor position (GSAP handles centering with xPercent/yPercent)
     gsap.set(cursor, {
       xPercent: -50,
       yPercent: -50,
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
+      x: 0,
+      y: 0,
+      opacity: 0,
     });
+    // Fade in cursor on load
+    gsap.to(cursor, { opacity: 1, duration: 0.4, delay: 0.1 });
 
     quickXRef.current = gsap.quickSetter(cursor, "x", "px") as (value: number) => void;
     quickYRef.current = gsap.quickSetter(cursor, "y", "px") as (value: number) => void;
@@ -130,17 +138,21 @@ export default function TargetCursor({
         return;
       }
       
-      if (!isVisible) setIsVisible(true);
+      if (!isVisible) {
+        setIsVisible(true);
+      }
       
       lastMouseRef.current = { x: event.clientX, y: event.clientY };
-      if (mouseFrameRef.current) return;
+      
+      if (mouseFrameRef.current !== null) return;
 
       mouseFrameRef.current = requestAnimationFrame(() => {
         mouseFrameRef.current = null;
         moveCursor(lastMouseRef.current.x, lastMouseRef.current.y);
       });
     };
-    window.addEventListener("pointermove", moveHandler as any, { passive: true });
+    
+    window.addEventListener("pointermove", moveHandler, { passive: true });
 
     const scrollHandler = () => {
       if (!activeTarget || !cursorRef.current) return;
@@ -267,8 +279,8 @@ export default function TargetCursor({
 
     return () => {
       if (tickerFnRef.current) gsap.ticker.remove(tickerFnRef.current);
-      if (mouseFrameRef.current) cancelAnimationFrame(mouseFrameRef.current);
-      window.removeEventListener("pointermove", moveHandler as any);
+      if (mouseFrameRef.current !== null) cancelAnimationFrame(mouseFrameRef.current);
+      window.removeEventListener("pointermove", moveHandler);
       window.removeEventListener("mouseover", enterHandler);
       window.removeEventListener("scroll", scrollHandler);
       window.removeEventListener("mousedown", mouseDownHandler);
@@ -277,24 +289,17 @@ export default function TargetCursor({
       if (resumeTimeout) clearTimeout(resumeTimeout);
       spinTl.current?.kill();
       document.body.classList.remove("hide-default-cursor");
-      isActiveRef.current = false;
-      targetCornerPositionsRef.current = null;
-      activeStrength.current = 0;
-      quickXRef.current = null;
-      quickYRef.current = null;
     };
   }, [targetSelector, spinDuration, moveCursor, constants, hideDefaultCursor, isVisible, hoverDuration, parallaxOn]);
 
   useEffect(() => {
-    if (!cursorRef.current || !spinTl.current) return;
-    if (spinTl.current.isActive()) {
-      spinTl.current.kill();
-      spinTl.current = gsap.timeline({ repeat: -1 }).to(cursorRef.current, {
-        rotation: "+=360",
-        duration: spinDuration,
-        ease: "none",
-      });
-    }
+    if (!cursorRef.current) return;
+    spinTl.current?.kill();
+    spinTl.current = gsap.timeline({ repeat: -1 }).to(cursorRef.current, {
+      rotation: "+=360",
+      duration: spinDuration,
+      ease: "none",
+    });
   }, [spinDuration]);
 
   return (
@@ -307,3 +312,5 @@ export default function TargetCursor({
     </div>
   );
 }
+
+export default memo(TargetCursor);

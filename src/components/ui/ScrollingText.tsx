@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const items = [
   "Available for freelance",
@@ -14,7 +14,7 @@ const items = [
 export default function ScrollingText() {
   return (
     <div className="w-full bg-[#050505] py-4 border-y border-white/5 overflow-hidden flex whitespace-nowrap select-none">
-      <motion.div
+      <m.div
         animate={{ x: ["0%", "-50%"] }} // Flows Left
         transition={{ 
           duration: 25, 
@@ -36,7 +36,7 @@ export default function ScrollingText() {
             ))}
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

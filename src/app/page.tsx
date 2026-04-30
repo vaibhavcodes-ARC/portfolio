@@ -1,19 +1,24 @@
+import dynamic from "next/dynamic";
+import { Suspense } from "react";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Experience from "@/components/sections/Experience";
-import Projects from "@/components/sections/Projects";
-import Contact from "@/components/sections/Contact";
-import FooterBanner from "@/components/FooterBanner";
+
+const About = dynamic(() => import("@/components/sections/About"));
+const Experience = dynamic(() => import("@/components/sections/Experience"));
+const Projects = dynamic(() => import("@/components/sections/Projects"));
+const Contact = dynamic(() => import("@/components/sections/Contact"));
+const FooterBanner = dynamic(() => import("@/components/FooterBanner"));
 
 export default function Home() {
   return (
     <main className="bg-background selection:bg-primary selection:text-black">
       <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Contact />
-      <FooterBanner />
+      <Suspense fallback={<div className="h-screen w-full bg-background" />}>
+        <About />
+        <Experience />
+        <Projects />
+        <Contact />
+        <FooterBanner />
+      </Suspense>
     </main>
   );
 }

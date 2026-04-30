@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { Easing } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -94,7 +94,7 @@ export default function BlurText({
   return (
     <p ref={ref} className={`blur-text ${className} flex flex-wrap`}>
       {elements.map((segment, index) => (
-        <motion.span
+        <m.span
           key={`${segment}-${index}`}
           initial={fromSnapshot}
           animate={inView ? buildKeyframes(fromSnapshot, toSnapshots) : fromSnapshot}
@@ -109,7 +109,7 @@ export default function BlurText({
         >
           {segment === " " ? "\u00A0" : segment}
           {animateBy === "words" && index < elements.length - 1 && "\u00A0"}
-        </motion.span>
+        </m.span>
       ))}
     </p>
   );

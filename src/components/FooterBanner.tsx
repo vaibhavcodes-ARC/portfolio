@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const items = [
   "React",
@@ -16,9 +16,10 @@ const items = [
 export default function FooterBanner() {
   return (
     <div className="py-16 overflow-hidden border-t border-border bg-background relative z-10">
-      <motion.div
+      <m.div
         animate={{ x: [0, -900] }}
         transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
+        style={{ willChange: "transform" }}
         className="flex whitespace-nowrap gap-16 items-center"
       >
         {[...items, ...items, ...items, ...items].map((item, i) => (
@@ -29,7 +30,7 @@ export default function FooterBanner() {
             <div className="w-3 h-3 rounded-full bg-primary/40" />
           </div>
         ))}
-      </motion.div>
+      </m.div>
 
       <div className="container-fluid pt-20 pb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
         <div className="max-w-md">
@@ -45,6 +46,7 @@ export default function FooterBanner() {
         <div className="flex flex-col md:items-end gap-4">
           <a
             href="mailto:vaibhavsingh9301@gmail.com"
+            aria-label="Email Vaibhav Singh at vaibhavsingh9301@gmail.com"
             className="text-xl md:text-2xl font-heading font-semibold underline decoration-primary underline-offset-8 hover:text-primary transition-colors"
           >
             vaibhavsingh9301@gmail.com

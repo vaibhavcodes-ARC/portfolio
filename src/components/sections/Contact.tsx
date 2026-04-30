@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Mail, MapPin } from "lucide-react";
 import { FiGithub, FiLinkedin, FiInstagram, FiTwitter, FiArrowUpRight } from "react-icons/fi";
 import { FaPinterestP } from "react-icons/fa";
@@ -95,7 +95,7 @@ export default function Contact() {
         <div className="grid lg:grid-cols-12 gap-12">
 
           {/* Contact Details Card */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -131,10 +131,10 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Form Card */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -208,7 +208,7 @@ export default function Contact() {
                 )}
               </button>
             </form>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

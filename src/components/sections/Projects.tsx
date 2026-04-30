@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ExternalLink, Code2 } from "lucide-react";
 import { FiGithub } from "react-icons/fi";
 import Image from "next/image";
@@ -76,7 +76,7 @@ const projects = [
 ];
 
 const ProjectCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => (
-  <motion.article
+  <m.article
     initial={{ opacity: 0, y: 42 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-120px" }}
@@ -164,7 +164,7 @@ const ProjectCard = ({ project, index }: { project: (typeof projects)[number]; i
         {project.id}
       </div>
     </div>
-  </motion.article>
+  </m.article>
 );
 
 export default function Projects() {
@@ -175,7 +175,7 @@ export default function Projects() {
 
       <div className="container-fluid pt-40 pb-20 relative z-10">
         <div className="max-w-5xl mb-32">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -185,7 +185,7 @@ export default function Projects() {
             <p className="text-primary font-black uppercase tracking-[0.5em] text-[10px]">
               Works
             </p>
-          </motion.div>
+          </m.div>
           <h2 className="text-[32px] md:text-[40px] font-heading font-semibold text-foreground leading-[1.08]">
             Selected <br /> <span className="text-foreground/25 italic">Works.</span>
           </h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { 
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, 
   SiNodedotjs, SiMongodb, SiFramer, SiFigma 
@@ -20,7 +20,7 @@ const techItems = [
 export default function TechStackMarquee() {
   return (
     <div className="w-full bg-[#050505] py-4 border-b border-white/5 overflow-hidden flex whitespace-nowrap select-none">
-      <motion.div
+      <m.div
         animate={{ x: ["-50%", "0%"] }} // Flows Right
         transition={{ 
           duration: 30, 
@@ -50,7 +50,7 @@ export default function TechStackMarquee() {
             ))}
           </div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

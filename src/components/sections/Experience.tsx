@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import MagicBento from "@/components/ui/MagicBento";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ export default function Experience() {
           
           {/* Top Section: Skills/Expertise (The Highlight) */}
           <div id="skills" className="w-full scroll-mt-40">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -31,13 +31,13 @@ export default function Experience() {
               <p className="text-primary font-black uppercase tracking-[0.5em] text-[10px]">
                 Capabilities
               </p>
-            </motion.div>
+            </m.div>
             
             <h2 className="text-[32px] md:text-[40px] font-heading font-semibold text-foreground mb-8 leading-[1.08]">
               Technical <br /> <span className="text-foreground/20">Mastery.</span>
             </h2>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -45,9 +45,9 @@ export default function Experience() {
             >
               A compact stack map built around product polish: frontend craft, backend reliability,
               deployment discipline, visual systems, and motion that feels deliberate.
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
@@ -65,12 +65,12 @@ export default function Experience() {
                 particleCount={10}
                 glowColor="210, 245, 36"
               />
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Bottom Section: Professional Journey */}
           <div className="w-full">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -80,7 +80,7 @@ export default function Experience() {
               <p className="text-primary font-black uppercase tracking-[0.5em] text-[10px]">
                 Experience
               </p>
-            </motion.div>
+            </m.div>
             
             <h2 className="text-[32px] md:text-[40px] font-heading font-semibold text-foreground mb-16 leading-[1.08]">
               Professional <br /> <span className="text-foreground/20">Journey.</span>
@@ -93,7 +93,7 @@ export default function Experience() {
                   <div className="absolute left-[-2px] top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary/20 to-transparent" />
 
                   {timeline.map((item, i) => (
-                    <motion.div
+                    <m.div
                       key={i}
                       initial={{ opacity: 0, x: 30, filter: "blur(10px)" }}
                       whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
@@ -138,14 +138,14 @@ export default function Experience() {
                       <p className="text-foreground/50 text-sm md:text-lg mt-6 leading-relaxed max-w-xl font-medium">
                         {item.desc}
                       </p>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               </div>
               
               <div className="lg:col-span-4">
                 {/* Handcrafted Status Badge */}
-                <motion.div 
+                <m.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
@@ -159,7 +159,7 @@ export default function Experience() {
                     <div className="w-2 h-2 rounded-full bg-primary animate-ping" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-primary">Live Now</span>
                   </div>
-                </motion.div>
+                </m.div>
               </div>
             </div>
           </div>

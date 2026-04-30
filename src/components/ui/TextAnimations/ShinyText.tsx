@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface ShinyTextProps {
   text: string;
@@ -28,7 +28,7 @@ export default function ShinyText({
         backgroundClip: "text",
       }}
     >
-      <motion.span
+      <m.span
         animate={
           disabled
             ? {}
@@ -44,7 +44,7 @@ export default function ShinyText({
         className="inline-block"
       >
         {text}
-      </motion.span>
+      </m.span>
     </span>
   );
 }

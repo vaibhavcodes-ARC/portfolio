@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { Easing, TargetAndTransition } from "framer-motion";
 
 interface SplitTextProps {
@@ -30,7 +30,7 @@ export default function SplitText({
   return (
     <span className={`inline-block ${className}`}>
       {letters.map((char, i) => (
-        <motion.span
+        <m.span
           key={i}
           initial={from}
           animate={to}
@@ -47,7 +47,7 @@ export default function SplitText({
           onAnimationComplete={i === letters.length - 1 ? onLetterAnimationComplete : undefined}
         >
           {char}
-        </motion.span>
+        </m.span>
       ))}
     </span>
   );

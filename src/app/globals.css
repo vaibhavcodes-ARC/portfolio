@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Clash Display", sans-serif;
-  --font-body: "Manrope", sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", "Roboto", "Segoe UI", sans-serif;
   
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -54,10 +54,10 @@
     transition: background-color 450ms ease, color 450ms ease;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tight leading-[1.1];
+    @apply font-heading tracking-[-0.03em] leading-[1.1];
   }
   p {
-    @apply leading-relaxed tracking-tight;
+    @apply leading-[1.6] tracking-normal;
   }
 }
 
