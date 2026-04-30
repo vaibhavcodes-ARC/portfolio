@@ -92,9 +92,9 @@ export default memo(function Navbar() {
           <m.div
             whileHover={{ rotate: 180, scale: 1.06 }}
             whileTap={{ scale: 0.92 }}
-            className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-black text-sm shadow-[0_0_24px_hsl(var(--primary)/0.35)]"
+            className="w-8 h-8 rounded-full overflow-hidden shadow-[0_0_24px_hsl(var(--primary)/0.35)]"
           >
-            V
+            <img src="/logo.png" alt="V" className="w-full h-full object-cover" />
           </m.div>
           <span className="hidden sm:inline-block text-foreground">Vaibhav</span>
         </a>

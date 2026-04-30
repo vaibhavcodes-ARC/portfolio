@@ -34,6 +34,14 @@ export default function FooterBanner() {
 
       <div className="container-fluid pt-20 pb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
         <div className="max-w-md">
+          <m.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 w-12 h-12 rounded-full overflow-hidden shadow-[0_0_24px_rgba(217,255,0,0.3)]"
+          >
+            <img src="/logo.png" alt="Logo" className="w-full h-full object-cover" />
+          </m.div>
           <h2 className="text-[32px] md:text-[40px] font-heading font-semibold leading-[1.08] mb-6">
             Let&apos;s build something <br />
             <span className="text-primary">remarkable</span> together.

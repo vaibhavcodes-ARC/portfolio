@@ -7,6 +7,10 @@ import Navbar from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "Vaibhav Singh",
   description: "Minimalistic, premium developer portfolio focusing on elegant design and efficient code.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

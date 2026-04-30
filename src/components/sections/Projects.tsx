@@ -47,7 +47,7 @@ const projects = [
     image: "/images/extra.jpeg",
     link: "/case-study/studyconnect",
     github: "https://github.com/vaibhavcodes-ARC/StudyConnect",
-    live: "", 
+    live: "https://study-connect-eight.vercel.app/", 
     tags: ["Node.js", "MongoDB", "React", "Express"],
     description: "Streamlining academic resource sharing with a high-performance notes and syllabus management system."
   },
@@ -58,7 +58,7 @@ const projects = [
     image: "/images/WhatsApp Image 2026-04-23 at 10.23.00 PM.jpeg",
     link: "/case-study/arogyata",
     github: "https://github.com/vaibhavcodes-ARC/Arogyata",
-    live: "", 
+    live: "https://arogyata-final.onrender.com/", 
     tags: ["Python", "Flask", "PostgreSQL", "React"],
     description: "A digital hub for holistic health management, focusing on user-centric wellness tracking."
   },
@@ -69,7 +69,7 @@ const projects = [
     image: "/images/WhatsApp Image 2026-04-23 at 10.23.01 PM.jpeg",
     link: "/case-study/vibelink",
     github: "https://github.com/vaibhavcodes-ARC/VibeLink",
-    live: "", 
+    live: "https://vercel-client-weld.vercel.app/", 
     tags: ["Next.js", "Socket.io", "Redis", "Framer"],
     description: "A modern social interaction platform built for high concurrency and meaningful digital connections."
   }
